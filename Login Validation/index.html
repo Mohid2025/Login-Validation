@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Login Validation</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #4a90e2, #50c9c3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .login-card h2 {
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .valid-users {
+      text-align: left;
+      background: #f8f9fa;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .valid-users strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .btn-custom {
+      background-color: #4a90e2;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 0;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #357ab8;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 14px;
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <!-- Display allowed users (no passwords shown) -->
+    <div class="valid-users">
+      <strong>Valid Usernames / Phone Numbers:</strong>
+      <ul class="mb-0">
+        <li>mohid@gmail.com</li>
+        <li>123456</li>
+        <li>testuser1@gmail.com</li>
+        <li>testuser2@gmail.com</li>
+      </ul>
+      <small class="text-muted d-block mt-2">All users share the same password.</small>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form">
+      <label for="usern" class="float-left">Username / Phone No.</label>
+      <input type="text" class="form-control" id="usern" placeholder="Enter email or phone">
+
+      <label for="pass" class="float-left">Password</label>
+      <input type="password" class="form-control" id="pass" placeholder="Enter password">
+
+      <button onclick="validateForm()" class="btn btn-custom mt-3">Submit</button>
+
+      <p id="error" class="error-message">Invalid username or password!</p>
+    </div>
+  </div>
+
+  <script>
+    const commonPassword = "12345";
+
+    // Visible valid users
+    const validUsers = [
+      "mohid@gmail.com",
+      "123456",
+      "testuser1@gmail.com",
+      "testuser2@gmail.com"
+    ];
+
+    // Hidden easter egg user
+    const secretUser = { username: "rick@gmail.com", password: "roll" };
+
+    function validateForm() {
+      const username = document.getElementById("usern").value.trim();
+      const password = document.getElementById("pass").value.trim();
+      const errorMessage = document.getElementById("error");
+
+      // Easter Egg Check
+      if (username === secretUser.username && password === secretUser.password) {
+        window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+        return;
+      }
+
+      // Normal login check
+      if (validUsers.includes(username) && password === commonPassword) {
+        alert("✅ You are an authorized user!");
+        errorMessage.style.display = "none";
+      } else {
+        errorMessage.style.display = "block";
+      }
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>
